@@ -1,0 +1,735 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+
+body {
+    background: #fff;
+    color: #111;
+}
+
+/* HEADER */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 200;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.nav {
+    display: flex;
+    gap: 35px;
+    align-items: center;
+}
+
+.nav a {
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    color: #111;
+    padding: 5px 0;
+    white-space: nowrap;
+}
+
+.nav a:hover {
+    color: #444;
+}
+
+.nav-item {
+    position: relative;
+}
+
+/* MEGA MENU */
+.mega-menu hov {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 900px;
+    background: #fff;
+    padding: 30px 40px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    display: none;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 40px;
+    border-radius: 8px;
+    color: #222;
+    z-index: 1000;
+    animation: fadeIn 0.25s ease;
+    display: grid; /
+}
+
+.nav-item:hover .mega-menu {
+    display: grid;
+}
+
+.menu-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu-col h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    white-space: nowrap;
+}
+
+.menu-col a {
+    color: #555;
+    text-decoration: none;
+    font-size: 14px;
+    margin: 6px 0;
+    word-break: break-word;
+}
+
+.menu-col a:hover {
+    color: #000;
+    text-decoration: underline;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* VIDEO HERO */
+.video-section {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.video-section video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-text {
+    position: absolute;
+    bottom: 120px;
+    left: 60px;
+    color: #fff;
+    max-width: 600px;
+}
+
+.hero-text h1 {
+    font-size: 58px;
+    font-weight: 800;
+}
+
+.hero-text p {
+    margin-top: 12px;
+    font-size: 20px;
+    opacity: 0.9;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 28px;
+    border-radius: 30px;
+    background: white;
+    color: #111;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #eee;
+}
+
+/* CAROUSEL */
+.carousel-container {
+    width: 100%;
+    padding: 50px 0;
+}
+
+.carousel {
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 20px 40px;
+}
+
+.carousel::-webkit-scrollbar {
+    height: 6px;
+}
+
+.carousel::-webkit-scrollbar-thumb {
+    background: #bbb;
+    border-radius: 4px;
+}
+
+.cat-card {
+    min-width: 340px;
+    height: 450px;
+    border-radius: 12px;
+    position: relative;
+    flex-shrink: 0;
+    cursor: pointer;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.cat-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cat-card:hover {
+    transform: scale(1.1);
+    filter: brightness(1.15);
+}
+
+.cat-btn {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+}
+
+/* SECOND VIDEO */
+.second-video {
+    margin-top: 60px;
+    height: 80vh;
+}
+
+.second-video video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* CATEGORY SECTION */
+.category-section {
+    width: 100%;
+    padding: 50px 60px;
+}
+
+.category-section h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 35px;
+}
+
+.category-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.category-item {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.category-item img {
+    width: 100%;
+    height: 450px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.category-item p {
+    margin-top: 15px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.category-item:hover {
+    transform: scale(1.05);
+    filter: brightness(1.15);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .video-section {
+        height: 300px;
+    }
+    .header {
+        padding: 15px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .nav {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+    .hero-text h1 {
+        font-size: 32px;
+    }
+    .hero-text p {
+        font-size: 16px;
+    }
+    .category-item img {
+        height: 140px;
+    }
+    .second-video {
+        height: 240px;
+        margin-top: 30px;
+    }
+    .category-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .video-section {
+        height: 220px;
+    }
+    .header {
+        padding: 10px 15px;
+        gap: 10px;
+    }
+    .logo {
+        font-size: 22px;
+    }
+    .nav {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+    }
+    .nav-item {
+        width: 100%;
+    }
+    .mega-menu {
+        position: static;
+        width: 100%;
+        padding: 20px 15px;
+        box-shadow: none;
+        border-radius: 0;
+        display: none !important;
+    }
+    .nav-item:hover .mega-menu {
+        display: none !important;
+    }
+    .hero-text h1 {
+        font-size: 24px;
+    }
+    .hero-text p {
+        font-size: 14px;
+    }
+    .category-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    .category-item img {
+        height: 120px;
+    }
+    .cat-card {
+        min-width: 150px;
+    }
+}
+/* Fonts & base */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: #fff;
+  color: #111;
+}
+
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  padding: 0 40px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  color: #111;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-link {
+  color: #111;
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  padding: 5px 0;
+  position: relative;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  color: #0071e3;
+}
+
+/* Nav-item wrapper for mega menu */
+.nav-item {
+  position: relative;
+}
+
+/* MEGA MENU */
+.mega-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 900px;
+  background: #fff;
+  padding: 30px 40px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  border-radius: 8px;
+  display: none;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 40px;
+  color: #222;
+  z-index: 1500;
+  animation: fadeIn 0.25s ease forwards;
+  user-select: none;
+}
+
+/* Show mega menu on hover */
+.nav-item:hover .mega-menu {
+  display: grid;
+}
+
+/* Columns inside mega menu */
+.menu-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-col h4 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  white-space: nowrap;
+  color: #0071e3;
+}
+
+.menu-col a {
+  font-size: 14px;
+  color: #555;
+  text-decoration: none;
+  margin: 6px 0;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.menu-col a:hover {
+  color: #000;
+  text-decoration: underline;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .header {
+    padding: 0 20px;
+  }
+  .mega-menu {
+    width: 100vw;
+    left: 0;
+    right: 0;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 20px;
+    box-shadow: none;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .mega-menu {
+    display: none !important;
+    position: static;
+    width: 100%;
+    grid-template-columns: 1fr !important;
+    padding: 15px 10px !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+  .nav-item:hover .mega-menu {
+    display: none !important;
+  }
+}
+/* --- Адаптив тексттер --- */
+@media (max-width: 900px) {
+  .header {
+    padding: 0 20px;
+    height: auto;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  .nav {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .nav-link {
+    font-size: 14px;
+  }
+
+  .mega-menu {
+    width: 100vw;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 20px;
+  }
+
+  .menu-col h4 {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .menu-col a {
+    font-size: 13px;
+    margin: 5px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 10px 15px;
+    flex-direction: column;
+    align-items: flex-start;
+    height: auto;
+  }
+
+  .logo {
+    font-size: 18px;
+    margin-bottom: 15px;
+  }
+
+  .nav {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .nav-link {
+    font-size: 13px;
+  }
+
+  .mega-menu {
+    position: static !important;
+    width: 100% !important;
+    grid-template-columns: 1fr !important;
+    padding: 15px 10px !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    display: none !important; /* Мобильді экранда мега меню жабық болады */
+  }
+
+  .nav-item:hover .mega-menu {
+    display: none !important;
+  }
+
+  .menu-col h4 {
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+
+  .menu-col a {
+    font-size: 12px;
+    margin: 4px 0;
+  }
+}
+/* ===== Хедер және навигация адаптив ===== */
+@media (max-width: 900px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 20px;
+        gap: 10px;
+        height: auto;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        width: 100%;
+    }
+
+    .nav-item {
+        width: auto;
+        flex: 1 1 auto;
+    }
+
+    .nav-link {
+        font-size: 14px;
+    }
+
+    .mega-menu {
+        position: static !important;
+        width: 100% !important;
+        display: none !important; /* мобильдіде автоматты түрде жабылады */
+        grid-template-columns: repeat(2, 1fr);
+        padding: 15px 10px;
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .menu-col h4 {
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .menu-col a {
+        font-size: 13px;
+        margin: 5px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav-item {
+        width: 100%;
+    }
+
+    .nav-link {
+        font-size: 13px;
+        display: block;
+        width: 100%;
+    }
+
+    .mega-menu {
+        display: none !important; /* мобильдіде мега меню көрінбейді */
+        grid-template-columns: 1fr !important;
+        padding: 10px 5px !important;
+    }
+
+    .menu-col h4 {
+        font-size: 13px;
+    }
+
+    .menu-col a {
+        font-size: 12px;
+    }
+}
+/* ===== Десктоп мега меню ===== */
+.nav-item {
+    position: relative;
+}
+
+.mega-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 900px;
+    background: #fff;
+    padding: 30px 40px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    grid-template-columns: repeat(5, 1fr);
+    gap: 40px;
+    border-radius: 8px;
+    z-index: 100;
+}
+
+.nav-item:hover .mega-menu {
+    display: grid;
+}
+
+/* ===== Мобильді адаптация ===== */
+@media(max-width: 900px) {
+    .nav {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .nav-item {
+        width: 100%;
+    }
+
+    .mega-menu {
+        position: static;
+        width: 100%;
+        display: none; /* мобильдіде әдепкі жабық */
+        grid-template-columns: 1fr;
+        padding: 15px 10px;
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    /* батырма қосу үшін класс */
+    .nav-item.active .mega-menu {
+        display: block;
+    }
+}
